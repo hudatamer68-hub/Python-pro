@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Pro - Examples</title>
+    
+    <link rel="stylesheet" href="./style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" 
+          integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ==" 
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="icon-box"> <i class="fab fa-python"></i> </div> <span id="logo-text">Python Pro</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="./lessons.html">Lessons</a></li>
+            <li><a class="active" href="./examples.html">Examples</a></li>
+            <li><a href="./quiz.html">Quiz</a></li>
+        </ul>
+    </nav>
+
+    <div class="lessons-container">
+        <aside class="lessons-sidebar">
+            <h2>Practical Python Examples</h2>
+            <ul id="topic-list">
+                
+                <li>
+                    <a class="main-topic" href="#">1. Input/Output Tasks</a>
+                    <ul class="sub-topics">
+                        <li><a href="#example-bmi" class="lesson-link">BMI Calculator (I/O & Type Casting)</a></li> 
+                        <li><a href="#example-currency" class="lesson-link">Basic Currency Converter</a></li>
+                    </ul>
+                </li>
+                
+                <li>
+                    <a class="main-topic" href="#">2. Decision Making (If/Else)</a>
+                    <ul class="sub-topics">
+                        <li><a href="#example-login" class="lesson-link">Simple Login Validation</a></li>
+                        <li><a href="#example-leap" class="lesson-link">Check for Leap Year</a></li>
+                    </ul>
+                </li>
+                
+                <li>
+                    <a class="main-topic" href="#">3. Repetition (Loops)</a>
+                    <ul class="sub-topics">
+                        <li><a href="#example-factorial" class="lesson-link">'for' Loop: Factorial Calculation</a></li>
+                        <li><a href="#example-guess" class="lesson-link">'while' Loop: Number Guessing Game</a></li>
+                    </ul>
+                </li>
+                
+                <li>
+                    <a class="main-topic" href="#example-reverse">4. String Reverser</a>
+                </li>
+                
+                <li>
+                    <a class="main-topic " href="#example-list-sum">5. List Summation</a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="lesson-content">
+            <section id="welcome-message" class="lesson-section active">
+                <h1>Python Examples</h1>
+                <p>Welcome to the Examples hub. Select a practical code example from the left sidebar to see Python in action.</p>
+                <div class="welcome-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+            </section>
+
+            <section id="example-bmi" class="lesson-section">
+                <h2>BMI Calculator (I/O & Type Casting)</h2>
+                <p>This program demonstrates how to get multiple numerical inputs from a user, convert them to floating-point numbers, and use them in a basic formula.</p>
+                <pre><code>
+# Get user inputs for height and weight
+weight_str = input("Enter your weight in kilograms (e.g., 70.5): ")
+height_str = input("Enter your height in meters (e.g., 1.75): ")
+
+# Type Casting: Convert string inputs to float for accurate calculation
+weight = float(weight_str)
+height = float(height_str)
+
+# Calculate BMI using the formula: weight / (height * height)
+bmi = weight / (height ** 2)
+
+# Print the final result formatted to two decimal places
+print(f"\nYour calculated BMI is: {bmi:.2f}")
+
+# Optional: Add a condition to interpret the result
+if bmi >= 25:
+    print("Interpretation: Overweight.")
+elif bmi <= 18.5:
+    print("Interpretation: Underweight.")
+else:
+    print("Interpretation: Normal weight.")
+                </code></pre>
+            </section>
+
+            <section id="example-login" class="lesson-section">
+                <h2>Simple Login Validation (Conditions & Logic)</h2>
+                <p>A basic example using the **`and`** logical operator to check two conditions (username and password) simultaneously.</p>
+                <pre><code>
+# Define fixed credentials for demonstration
+CORRECT_USER = "admin"
+CORRECT_PASS = "Pa$$w0rd"
+
+# Get user input
+username = input("Enter username: ")
+password = input("Enter password: ")
+
+# Check both conditions using the 'and' operator
+if username == CORRECT_USER and password == CORRECT_PASS:
+    print("\nAccess Granted. Welcome, admin!")
+else:
+    print("\nLogin Failed: Incorrect username or password.")
+                </code></pre>
+            </section>
+            
+            <section id="example-factorial" class="lesson-section">
+                <h2>'for' Loop: Factorial Calculation</h2>
+                <p>The Factorial of a number (n!) is calculated using a **`for`** loop to iterate and perform cumulative multiplication.</p>
+                <pre><code>
+# Get the number from the user and convert to integer
+try:
+    number = int(input("Enter a positive integer: "))
+except ValueError:
+    print("Invalid input. Please enter a number.")
+    exit()
+
+factorial = 1
+
+if number < 0:
+    print("Factorial is not defined for negative numbers.")
+elif number == 0:
+    print("The factorial of 0 is 1.")
+else:
+    # Loop from 1 up to and including the number
+    for i in range(1, number + 1):
+        factorial *= i 
+    
+    print(f"The factorial of {number} is: {factorial}")
+                </code></pre>
+            </section>
+
+            <section id="example-guess" class="lesson-section">
+                <h2>'while' Loop: Number Guessing Game</h2>
+                <p>A simple guessing game that uses a **`while`** loop to keep the game running until the correct number is guessed.</p>
+                <pre><code>
+import random
+
+# Set the secret number between 1 and 10
+SECRET_NUMBER = random.randint(1, 10) 
+guess = 0 
+
+print("Guess the secret number between 1 and 10!")
+
+# Loop continues as long as the guess is NOT equal to the secret number
+while guess != SECRET_NUMBER:
+    try:
+        guess = int(input("Your guess: "))
+    except ValueError:
+        print("Invalid input. Please enter a number.")
+        continue
+    
+    if guess < SECRET_NUMBER:
+        print("Too low! Try again.")
+    elif guess > SECRET_NUMBER:
+        print("Too high! Try again.")
+    
+# The loop exits only when guess == SECRET_NUMBER
+print(f"Congratulations! The secret number was {SECRET_NUMBER}.")
+                </code></pre>
+            </section>
+            
+            <section id="example-reverse" class="lesson-section">
+                <h2>String Reverser (Looping through Sequences)</h2>
+                <p>A simple example to reverse a string (word or phrase) using a **`for`** loop.</p>
+                <pre><code>
+original_string = input("Enter a word or phrase: ")
+reversed_string = ""
+
+# Iterate over each character in the original string
+for char in original_string:
+    # Add the current character to the BEGINNING of the reversed_string
+    reversed_string = char + reversed_string
+
+print(f"Original: {original_string}")
+print(f"Reversed: {reversed_string}")
+                </code></pre>
+            </section>
+            
+            <section id="example-currency" class="lesson-section">
+                <h2>Basic Currency Converter</h2>
+                <p>An example converting a fixed USD amount to a local currency (EGP) using a constant conversion rate.</p>
+                <pre><code>
+# Define a fixed conversion rate (example: 1 USD = 30 EGP)
+CONVERSION_RATE = 30.00
+
+try:
+    usd_amount = float(input("Enter amount in USD: "))
+except ValueError:
+    print("Invalid input. Please enter a numerical amount.")
+    exit()
+
+# Calculate the converted amount
+local_amount = usd_amount * CONVERSION_RATE
+
+print(f"\n{usd_amount:.2f} USD is equal to {local_amount:.2f} EGP.")
+                </code></pre>
+            </section>
+            
+            <section id="example-leap" class="lesson-section">
+                <h2>Check for Leap Year</h2>
+                <p>A nested `if/elif/else` application to check the complex conditions for a Leap Year.</p>
+                <pre><code>
+# Leap Year Rules:
+# 1. Must be divisible by 4.
+# 2. If divisible by 100, must also be divisible by 400.
+
+try:
+    year = int(input("Enter a year (e.g., 2024): "))
+except ValueError:
+    print("Invalid input. Please enter a year number.")
+    exit()
+
+if (year % 400 == 0) or (year % 4 == 0 and year % 100 != 0):
+    print(f"{year} is a Leap Year.")
+else:
+    print(f"{year} is NOT a Leap Year.")
+                </code></pre>
+            </section>
+            
+            <section id="example-list-sum" class="lesson-section">
+                <h2>List Summation (Using `for` Loop)</h2>
+                <p>A simple example showing how to use a `for` loop to iterate over list elements and calculate their sum.</p>
+                <pre><code>
+numbers = [10, 25, 50, 75, 100]
+total = 0
+
+print(f"List of numbers: {numbers}")
+
+# Iterate over each number in the list
+for num in numbers:
+    total += num # Add the current number to the total
+
+print(f"The sum of all numbers in the list is: {total}")
+                </code></pre>
+            </section>
+            
+        </main>
+    </div>
+    
+    <script src="./app.js"></script>
+</body>
+
+</html>

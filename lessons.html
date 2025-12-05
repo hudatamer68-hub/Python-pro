@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Pro - Lessons</title>
+    
+    <link rel="stylesheet" href="./style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />  
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="icon-box"> <i class="fa-brands fa-python"></i> </div> <span id="logo-text">Python Pro</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a class="active" href="./lessons.html">Lessons</a></li>
+            <li><a href="./examples.html">Examples</a></li>
+            <li><a href="./quiz.html">Quiz</a></li>
+        </ul>
+    </nav>
+
+    <div class="lessons-container">
+
+        <aside class="lessons-sidebar">
+            <h2>Python Concepts</h2>
+            <ul id="topic-list">
+                
+                <li>
+                    <a class="main-topic" href="#">1. Input & Output</a>
+                    <ul class="sub-topics">
+                        <li><a href="#input-function" class="lesson-link">Using the input() Function</a></li> 
+                        <li><a href="#type-casting" class="lesson-link">Type Casting (int/float)</a></li>
+                    </ul>
+                </li>
+                
+                <li>
+                    <a class="main-topic" href="#">2. Numeric Operators</a>
+                    <ul class="sub-topics">
+                        <li><a href="#operators-arithmetic" class="lesson-link">Arithmetic Operators</a></li>
+                        <li><a href="#operators-precedence" class="lesson-link">Operator Precedence (Order)</a></li>
+                    </ul>
+                </li>
+                
+                <li>
+                    <a class="main-topic" href="#">3. Conditions (If/Else)</a>
+                    <ul class="sub-topics">
+                        <li><a href="#conditions-if" class="lesson-link">The Basic 'if' Statement</a></li>
+                        <li><a href="#conditions-elif" class="lesson-link">elif and else</a></li>
+                        <li><a href="#conditions-logical" class="lesson-link">Logical Operators (and, or, not)</a></li>
+                    </ul>
+                </li>
+                
+                <li>
+                    <a class="main-topic" href="#">4. Loops (Repetition)</a>
+                    <ul class="sub-topics">
+                        <li><a href="#loops-for" class="lesson-link">The 'for' Loop</a></li>
+                        <li><a href="#loops-while" class="lesson-link">The 'while' Loop</a></li>
+                        <li><a href="#loops-break" class="lesson-link">break and continue</a></li>
+                    </ul>
+                </li>
+                
+                <li>
+                    <a class="main-topic lesson-link" href="#output-display">5. How to Display Output</a>
+                </li>
+
+            </ul>
+        </aside>
+
+        <main class="lesson-content">
+            
+            <section id="welcome-message" class="lesson-section active">
+                <h1>Python Lessons</h1>
+                <p>Welcome to Python Pro. Select a concept from the left sidebar to begin your learning journey.</p>
+                <div class="welcome-icon">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+            </section>
+
+            <section id="input-function" class="lesson-section">
+                <h2>Using the `input()` Function</h2>
+                <p>This is the starting function for any interactive program. Its job is to **read data** typed by the user. The crucial point here is that <code>input()</code> always returns the value as a **String**, even if you type numbers. We must remember this when planning calculations!</p>
+                
+                <h3>Example: Basic Greeting</h3>
+                <pre><code>
+# The text inside the parenthesis is the prompt shown to the user
+user_name = input("Please enter your name: ")
+
+# We use the new variable to print a welcome message
+print(f"Welcome, {user_name}, to the world of Python!")
+                </code></pre>
+            </section>
+
+            <section id="type-casting" class="lesson-section">
+                <h2>Type Casting (`int()` and `float()`)</h2>
+                <p>Since <code>input()</code> returns a string, we need to convert it if we want to use the input in **mathematical operations**. We use the `int()` function for whole numbers and `float()` for decimal numbers. This process is called **Type Casting**.</p>
+                
+                <h3>Example: Simple Addition</h3>
+                <pre><code>
+# We use int() to convert the string input to an integer for calculation
+num1 = int(input("Enter the first number: "))
+num2 = int(input("Enter the second number: "))
+
+# Now we can perform the actual addition
+total_sum = num1 + num2
+
+print(f"The sum of the two numbers is: {total_sum}")
+                </code></pre>
+            </section>
+            
+            <section id="operators-arithmetic" class="lesson-section">
+                <h2>Arithmetic Operators</h2>
+                <p>Arithmetic operators are the foundation of calculations in Python. While Addition and Subtraction are straightforward, pay close attention to **Modulus** (Remainder) and **Integer Division**.</p>
+                
+                <h3>Key Operators Table</h3>
+                <table>
+                    <thead>
+                        <tr><th>Operator</th><th>Function</th><th>Example</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>+</code></td><td>Addition</td><td><code>5 + 3</code> (Result: 8)</td></tr>
+                        <tr><td><code>/</code></td><td>Standard Division (Returns float)</td><td><code>10 / 3</code> (Result: 3.333...)</td></tr>
+                        <tr><td><code>//</code></td><td>**Integer Division** (Drops decimals)</td><td><code>10 // 3</code> (Result: 3)</td></tr>
+                        <tr><td><code>%</code></td><td>**Modulus** (Returns the Remainder)</td><td><code>10 % 3</code> (Result: 1)</td></tr>
+                        <tr><td><code>**</code></td><td>Exponentiation (Power)</td><td><code>2 ** 3</code> (Result: 8)</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="operators-precedence" class="lesson-section">
+                <h2>Operator Precedence (Order)</h2>
+                <p>Python follows the standard math rules (like PEMDAS/BODMAS). The most important rule is that **Parentheses `()`** have the highest precedence and determine the order of execution.</p>
+                
+                <h3>Example: Precedence in Action</h3>
+                <pre><code>
+# Multiplication (5 * 2 = 10) is performed first, then added to 10
+result1 = 10 + 5 * 2 
+print(f"Result 1: {result1}") # Output: 20
+
+# Parentheses force addition (10 + 5 = 15) to be done first, then multiplication by 2
+result2 = (10 + 5) * 2 
+print(f"Result 2: {result2}") # Output: 30
+                </code></pre>
+            </section>
+            
+            <section id="conditions-if" class="lesson-section">
+                <h2>The Basic 'if' Statement</h2>
+                <p>The <code>if</code> statement is how your program makes a **decision**. It lets you run a block of code *only* if a specified condition is True. Remember to always use **Indentation**; this is how Python knows which instructions belong inside the `if` block.</p>
+                
+                <h3>Example: Checking a Passing Grade</h3>
+                <pre><code>
+score = 85 
+
+# Check: Is the score greater than or equal to 60?
+if score >= 60: 
+    print("Congratulations, you passed the test!")
+    print("This line is executed inside the 'if' block.")
+
+print("This line runs regardless of the score.")
+                </code></pre>
+            </section>
+
+            <section id="conditions-elif" class="lesson-section">
+                <h2>elif and else</h2>
+                <p>What if you have **more than two possibilities**? That's where <code>elif</code> (short for 'else if') comes in. It allows you to test multiple conditions sequentially. The <code>else</code> block runs if **none** of the preceding conditions (`if` or `elif`) were True.</p>
+                
+                <h3>Example: Simple Grading System</h3>
+                <pre><code>
+grade = 75
+
+if grade >= 90:
+    print("Grade: A - Excellent")
+elif grade >= 70: # Only checked if the first condition (>=90) was False
+    print("Grade: B - Very Good")
+else: # Executed if neither of the above conditions were met (less than 70)
+    print("Grade: C - Needs Improvement")
+                </code></pre>
+            </section>
+
+            <section id="conditions-logical" class="lesson-section">
+                <h2>Logical Operators (`and`, `or`, `not`)</h2>
+                <p>These operators are used to combine or modify complex conditional statements:</p>
+                <ul>
+                    <li>**`and`:** Both expressions must be True.</li>
+                    <li>**`or`:** Only one expression needs to be True.</li>
+                    <li>**`not`:** Reverses the value of the condition (True becomes False, and vice-versa).</li>
+                </ul>
+                
+                <h3>Example: Age and Location Check</h3>
+                <pre><code>
+age = 20
+is_local_resident = True
+
+# Must be 18 or older AND a local resident to qualify
+if age >= 18 and is_local_resident:
+    print("Eligible for registration.")
+else:
+    print("Not eligible.")
+                </code></pre>
+            </section>
+
+            <section id="loops-for" class="lesson-section">
+                <h2>The 'for' Loop</h2>
+                <p>The <code>for</code> loop is used to **iterate** over a known sequence of items, like a list of numbers or a string of characters. The most common use is with the <code>range()</code> function, which generates a sequence of numbers.</p>
+                
+                <h3>Example: Counting Up</h3>
+                <pre><code>
+# range(5) means: start at 0 and stop before reaching 5 (i.e., 0, 1, 2, 3, 4)
+for i in range(5): 
+    print(f"Current Count: {i}")
+
+# You can also iterate over sequences like strings
+for char in "Python":
+    print(char)
+                </code></pre>
+            </section>
+
+            <section id="loops-while" class="lesson-section">
+                <h2>The 'while' Loop</h2>
+                <p>The <code>while</code> loop repeats a block of code **as long as** its condition remains True. You must always ensure there is a way to change the condition inside the loop, otherwise, you will create an **Infinite Loop**!</p>
+                
+                <h3>Example: Countdown Timer</h3>
+                <pre><code>
+counter = 3
+while counter > 0:
+    print(f"Countdown: {counter}")
+    counter -= 1 # Crucial step: ensures the loop eventually stops
+
+print("Countdown finished.")
+                </code></pre>
+            </section>
+
+            <section id="loops-break" class="lesson-section">
+                <h2>`break` and `continue`</h2>
+                <p>These two keywords give you control over the flow of the loop from the inside:</p>
+                <ul>
+                    <li>**`break`:** Terminates the loop immediately and exits the entire structure.</li>
+                    <li>**`continue`:** Skips the rest of the current iteration and jumps to the next iteration of the loop.</li>
+                </ul>
+                
+                <h3>Example: Stopping a Loop Early</h3>
+                <pre><code>
+for number in range(10):
+    if number == 5:
+        break # As soon as it hits 5, it exits the loop
+    print(number) # Output will be 0, 1, 2, 3, 4 only
+                </code></pre>
+            </section>
+
+            <section id="output-display" class="lesson-section">
+                <h2>How to Display Output (`print()` Function)</h2>
+                <p>The <code>print()</code> function is the core function for showing results and information to the user on the screen (Console). It can print strings, numbers, and variables. The best modern method for embedding variables inside a string is using **f-strings**.</p>
+                
+                <h3>Example: Using f-strings</h3>
+                <pre><code>
+name = "Ali"
+score = 92
+
+# Use an f-string to easily embed variables within the text
+print(f"Student Name: {name}, and their score is: {score} out of 100.")
+
+# You can also perform simple operations inside the f-string
+print(f"The result of 4 times 5 is: {4 * 5}")
+                </code></pre>
+            </section>
+
+        </main>
+    </div>
+    
+    <script src="./app.js"></script>
+</body>
+
+</html>

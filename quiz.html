@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="session-title">Python Pro - Quiz Session</title> 
+    
+    <link rel="stylesheet" href="./style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" 
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" 
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="icon-box"> <i class="fab fa-python"></i> </div> <span id="logo-text">Python Pro</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="./lessons.html">Lessons</a></li>
+            <li><a href="./examples.html">Examples</a></li>
+            <li><a class="active" href="./quiz.html">Quiz</a></li> 
+        </ul>
+    </nav>
+
+    <div class="quiz-container">
+        <h1 id="quiz-session-title">Loading Quiz...</h1> 
+        
+        <div id="quiz-box">
+            
+            <div id="start-screen" class="active-screen">
+                <h2>Ready to Start?</h2>
+                <p id="start-quiz-description">Description loading...</p>
+                <p>Total Questions: <span id="start-question-count">0</span></p>
+                <button id="start-button">Start Quiz</button>
+            </div>
+            
+            <div id="question-screen" class="hidden-screen">
+                <div id="quiz-header">
+                    <span id="question-number">Question X of Y</span>
+                    <span id="score-display">Score: 0</span>
+                    <span id="timer-display" aria-live="polite">00:40</span>
+                </div>
+                
+                <h2 id="question-text">Loading question...</h2>
+                
+                <div id="options-container">
+                    </div>
+                
+                <button id="next-button" disabled>Next Question</button>
+            </div>
+            
+            <div id="result-screen" class="hidden-screen">
+                <h2>Quiz Complete!</h2>
+                <div id="final-score">Your final score is: <span></span></div>
+                <div id="result-message"></div>
+                <button id="home-button">Back to Quizzes</button> 
+            </div>
+            
+        </div>
+    </div>
+    
+    
+    <script src="./quiz.js"></script>
+</body>
+</html>
